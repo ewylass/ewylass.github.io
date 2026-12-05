@@ -4,8 +4,16 @@
   <link href="https://ewylass.github.io/blog/"/>
   <link rel="self" href="https://ewylass.github.io/blog/atom.xml"/>
   <id>https://ewylass.github.io/blog/</id>
-  <updated>2026-11-07T08:42:00Z</updated>
+  <updated>2026-12-05T13:57:00Z</updated>
   <author><name>Ewy Tsun</name></author>
+  <entry>
+    <title>What do mirrors reverse?</title>
+    <link href="https://ewylass.github.io/blog/posts/what_do_mirrors_reverse.html"/>
+    <id>https://ewylass.github.io/blog/posts/what_do_mirrors_reverse.html</id>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T13:57:00Z</updated>
+    <summary type="html">Stand in front of a mirror and raise your right hand, and Mirror You will raise, not their right, but their &lt;em&gt;left&lt;/em&gt; hand.&amp;hellip;</summary>
+  </entry>
   <entry>
     <title>Badminton scores: a toy model</title>
     <link href="https://ewylass.github.io/blog/posts/badminton_scores_toy_model.html"/>
