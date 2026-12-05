@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What do mirrors reverse? — Ewy Tsun's blog</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Ewy Tsun's blog" href="../atom.xml">
+
+  <!-- Maths: \( … \) inline and \[ … \] display, rendered by KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: "\\[", right: "\\]", display: true},
+          {left: "\\(", right: "\\)", display: false}
+        ],
+        throwOnError: false,
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+<main class="post">
+
+  <p class="back"><a href="../index.html">&larr; Ewy Tsun's blog</a></p>
+
+  <h1>What do mirrors reverse?</h1>
+  <div class="meta">2026-12-05</div>
+
+  <!-- note-body: written with Note Desk -->
+  <p>Stand in front of a mirror and raise your right hand, and Mirror You will raise, not their right, but their <em>left</em> hand. Yet Mirror You's head will still be at the(ir) top, and their feet will still be at the(ir) bottom. This observation is the basis of a well-known puzzle. Both the left-right (\(x\)) and up-down (\(z\)) axes are parallel to the plane of the mirror; nothing in the physics or the geometry of the situation (the laws of optics, etc.) would appear to distinguish between them. And yet the mirror reverses, or at least appears to reverse, left and right, but not up and down. Why?</p>
+
+  <p>One (perhaps <em>the</em>) standard response to this puzzle is that the mirror doesn't <em>really</em> reverse left and right; what it does, rather, is reverse front and back. In effect, our mirror can be thought of as the map \(M: (x, y, z) \mapsto (x, -y, z)\), where the \(y\)-axis is the one normal to the mirror's plane. Now, as a description of what the mirror &quot;does&quot; to points of space, this is, of course, entirely accurate. But one might worry that it answers to a different puzzle from the one we started out with. For <em>that</em>puzzle wasn't about where points of space are sent, but about Mirror You, considered in comparison to your own body, and why the comparison seemed to show a swap of left and right but not of up and down. There must, then, be <em>some</em>disanalogy between <em>left/right</em> and <em>up/down</em>; the question is, <em>what</em>disanalogy?</p>
+
+  <p>The puzzle can be sharpened in at least two ways. First, notice that it won't obviously help to appeal to the fact that human bodies are (largely) symmetric about the midplane, but not about any horizontal plane: <em>prima facie</em>, at least, nothing in our framing of the question turned on this. Bizarro You, who, apart from being two-handed, has a body as badly asymmetrical about the midplane as could be imagined, would be confronted by much the same puzzle.<sup class="fn-ref" id="fnref1"><a href="#fn1">1</a></sup> Second, the question can be generalised. Our original description suggests a particular factorisation of the map \(M\), into a reflection reversing the \(x\)-axis (swapping left and right) followed by a rotation (a half-turn about the \(z\)-axis). But not only could we just as well have factored \(M\) into a reflection reversing the \(z\)-axis followed by a half-turn about the \(x\)-axis; for <em>any</em>reflection \(S\) in any plane (through the origin) you like, \(M\) can be factored into \(S\) followed by the rotation \(R = M \circ S\).</p>
+
+  <p>So we see here what I take to be the &quot;real&quot; puzzle of mirror reversal. Having laid it out, let me now sketch (the beginnings of) an answer to it.<sup class="fn-ref" id="fnref2"><a href="#fn2">2</a></sup> The key observation is that, as I'll put it, there are two, quite different, frames in which we might describe Mirror You. The first is what I'll call the <em>environmental</em> frame – (the frame defined by) the axes fixed by the room, viz., the normal to the mirror, the vertical, and the horizontal running along the mirror's surface. The second I'll call the <em>bodily</em> frame: this is defined by the axes fixed by Mirror You's own body. Relative to the environmental frame, the mirror does what the standard response, sketched above, says it does: it reverses the normal, and nothing else. (This is the factorisation in which \(S = M\) and \(R\) is the identity.) However, I want to suggest that relative to the bodily frame, things are quite different.</p>
+
+  <p>The difference that is of interest to us concerns the way in which the &quot;bodily axes&quot; are fixed. Two of the three bodily axes are (plausibly) fixed by bodily features: up, or (your) top, is where your head is, and (your) front is where your face is.<sup class="fn-ref" id="fnref3"><a href="#fn3">3</a></sup> But this is <em>not</em> the way in which right/left is fixed; rather, your right is [not determined by your bodily features, but merely] whichever side lies clockwise of your front as seen from above. [That is, given your front \(f\) and your top \(u\), it is \(r = f \times u\), where we take \(x\) to point to your right, and \(f\), \(u\) and \(r\) to be the \(y\)-, \(z\)- and \(x\)-directions.] Any isometry, orientation-preserving or orientation-reversing, carries features along with it: Mirror You's head is the image of your head, and their face the image of your face, so, writing \(F\) for the isometry's linear part (an orthogonal map), Mirror You's top and front are simply \(F(u)\) and \(F(f)\). Mirror You's right, by contrast, has to be &quot;computed afresh&quot; from these, and the identity</p>
+
+  <p>\[F(a) \times F(b) = (\det F)\, F(a \times b),\]which holds for any orthogonal \(F\), yields \(F(f) \times F(u) = -F(r)\) when \(F\) is orientation-reversing (\(\det F = -1\)). In words (for \(F = M\)): the image of your right side is Mirror You's <em>left</em> side, precisely as we observe. Notice, incidentally, that this holds for <em>every</em> orientation-reversing \(F\), not just for \(M\). Thus <em>whatever</em> orientation-reversing isometry one applies to a body (reflection, rotatory reflection, point reflection, …), the result, described in its bodily frame, keeps its top and its front but has its left and right reversed.</p>
+
+  <p>Furthermore, since a rotation is fixed by what it does to two independent vectors, there is exactly one rotation \(R\) which carries your top and front onto Mirror You's top and front, respectively: viz., the half-turn about the vertical, \(R = \operatorname{diag}(-1,-1,1)\); and the corresponding \(S = R^{-1}M (= \operatorname{diag}(-1,1,1))\) is reflection in the midplane. Thus, just as the front–back factorisation is canonical relative to the environmental frame, the left-right factorisation is canonical relative to the bodily frame. By contrast, the up-down factorisation is canonical relative to <em>no</em> frame we (commonly, if at all) use, which explains why no-one would be tempted to describe mirrors as reversing up and down.<sup class="fn-ref" id="fnref4"><a href="#fn4">4</a></sup></p>
+
+  <p>It should be pointed out that although, in line with our remark above, nothing in the argument just given made any <em>obvious</em> appeal to the left-right asymmetry of anyone's body, the argument leaves room for bodily (a)symmetry to do explanatory work: in particular, it's presumably <em>because</em> human bodies are so nearly symmetric about their midplane that we have no features with which to fix left and right &quot;directly&quot;, and so fall back on orientation, whereas this is manifestly not the case with up/down (top/bottom) and front/back: see fn. 3. [Thus, as Ned Block points out,<sup class="fn-ref" id="fnref5"><a href="#fn5">5</a></sup> there's no similar puzzle about left*/right* reversal, where left* \(:=\) the direction orthogonal to both your top and front that points from your midplane towards your heart (and similarly, <em>mutatis mutandis</em>, for right*)!]</p>
+
+  <section class="footnotes">
+    <ol>
+      <li id="fn1">Provided – an important caveat – they have the same concepts of <em>left</em> and <em>right</em>! (Cf. our closing remark.) More on the role of bodily (a)symmetries below. <a class="fn-back" href="#fnref1" aria-label="Back to the text">&#8617;&#xFE0E;</a></li>
+      <li id="fn2">Ned Block anticipated this answer long ago: see his 'Why do mirrors reverse right/left but not up/down?', Journal of Philosophy (1974), 71(9): 259-277. <a class="fn-back" href="#fnref2" aria-label="Back to the text">&#8617;&#xFE0E;</a></li>
+      <li id="fn3"><em>Here</em> there is an (implicit) appeal to top/bottom and front/back <em>a</em>symmetry. <a class="fn-back" href="#fnref3" aria-label="Back to the text">&#8617;&#xFE0E;</a></li>
+      <li id="fn4">Of course, this claim holds only for vertical mirrors, which (it hardly needs to be said) are what I've been talking about throughout. Your reflection in a floor mirror is &quot;upside down&quot;. <a class="fn-back" href="#fnref4" aria-label="Back to the text">&#8617;&#xFE0E;</a></li>
+      <li id="fn5">I've adapted his notation and definitions slightly. <a class="fn-back" href="#fnref5" aria-label="Back to the text">&#8617;&#xFE0E;</a></li>
+    </ol>
+  </section>
+  <!-- /note-body -->
+
+  <footer><a href="../index.html">Back to the blog</a></footer>
+
+</main>
+</body>
+</html>
