@@ -6,6 +6,21 @@
   <title>Ewy Tsun</title>
   <meta name="description" content="Ewy Tsun's homepage.">
   <link rel="stylesheet" href="style.css">
+   <!-- Maths: \( … \) inline and \[ … \] display, rendered by KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: "\\[", right: "\\]", display: true},
+          {left: "\\(", right: "\\)", display: false}
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
 </head>
 <body>
 <main>
@@ -21,6 +36,14 @@
   <section id="misc">
   <h2>Notes, work in progress, etc.</h2>
   <ul class="entries">
+    <li>
+      <details class="abstract">
+        <summary><a href="notes/two_sorted_frege_arithmetic_is_not_conservative_over_dedekind_infinity.pdf">Two-Sorted Frege Arithmetic is not conservative over Dedekind Infinity</a>.</summary>
+        <p class="blurb">
+          We prove that Heck's Two-Sorted Frege Arithmetic, \(\mathsf{2FA}\), and indeed the weaker system \(\mathsf{w2FA}\), is not conservative over second-order logic (with full comprehension) + 'the universe is Dedekind-infinite'.
+        </p>
+      </details>
+    </li>
     <li>
       <details class="abstract">
         <summary><a href="notes/on_a_question_about_weak_semantic_conservativeness.pdf">On a question about weak semantic conservativeness</a>.</summary>
