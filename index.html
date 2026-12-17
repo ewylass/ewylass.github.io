@@ -6,73 +6,58 @@
   <title>Ewy Tsun</title>
   <meta name="description" content="Ewy Tsun's homepage.">
   <link rel="stylesheet" href="style.css">
-   <!-- Maths: \( … \) inline and \[ … \] display, rendered by KaTeX -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      renderMathInElement(document.body, {
-        delimiters: [
-          {left: "\\[", right: "\\]", display: true},
-          {left: "\\(", right: "\\)", display: false}
-        ],
-        throwOnError: false
-      });
-    });
-  </script>
+  <script src="theme.js"></script>
 </head>
 <body>
 <main>
 
-  <header class="masthead">
-    <h1>Ewy Tsun</h1>
+  <header class="site-header">
+    <h1><a href="index.html">Ewy Tsun</a></h1>
+    <!-- the light/dark button is added here by theme.js -->
   </header>
-  <p>
-    Mainly unpolished bits and pieces, for now. I also have a <a href="blog/">blog</a>.
-  </p>
 
-  <!-- ============ BITS AND BOBS ============ -->
-  <section id="misc">
-  <h2>Notes, work in progress, etc.</h2>
-  <ul class="entries">
-    <li>
-      <details class="abstract">
-        <summary><a href="notes/two_sorted_frege_arithmetic_is_not_conservative_over_dedekind_infinity.pdf">Two-Sorted Frege Arithmetic is not conservative over Dedekind Infinity</a>.</summary>
-        <p class="blurb">
-          We prove that Heck's Two-Sorted Frege Arithmetic, \(\mathsf{2FA}\), and indeed the weaker system \(\mathsf{w2FA}\), is not conservative over second-order logic (with full comprehension) + 'the universe is Dedekind-infinite'.
-        </p>
-      </details>
-    </li>
-    <li>
-      <details class="abstract">
-        <summary><a href="notes/on_a_question_about_weak_semantic_conservativeness.pdf">On a question about weak semantic conservativeness</a>.</summary>
-        <p class="blurb">
-          In this note we settle a question by Mackereth on weak semantic conservativeness.
-        </p>
-      </details>
-    </li>
-    <li>
-      <details class="abstract">
-        <summary><a href="notes/hyperreal_valued_measures_on_the_circle.pdf">Hyperreal-valued measures on the circle</a>.</summary>
-        <p class="blurb">
-          In this note we give a simple proof of a theorem of Bernstein and Wattenberg on uniform, almost translation-invariant probability measures.
-        </p>
-      </details>
-    </li>
-  </ul>
-  </section>
+  <nav class="site-nav">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="work.html">Work</a>
+    <a href="music.html">Music</a>
+    <a href="humour.html">Humour</a>
+    <a href="blog/">Blog</a>
+  </nav>
 
-  <!-- ============ CONTACT ============ -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <p class="contact">
-      E-mail: ewylass (at) gmail (dot) com<br>
-      GitHub: <a href="https://github.com/ewylass">ewylass</a>
-    </p>
-  </section>
+  <div class="home">
+    <div>
+      <p class="lede">
+        Hello there! I'm Ewy. I am interested in logic, formal epistemology, mathematical biology, and far too many other things. Feel free to reach out to talk to me about any of these.
+      </p>
 
-  <footer>Last updated November 2026.</footer>
+      <p class="email">E-mail: ewylass (at) gmail (dot) com</p>
+    </div>
+
+    <figure class="portrait">
+      <img src="images/ewy.jpg" alt="Ewy as a small boy, laughing" width="480" height="600">
+    </figure>
+  </div>
+
+  <footer class="site-footer">
+    <span>Last updated December 2026.</span>
+    <!-- Elsewhere. Icons: Simple Icons (simpleicons.org), loaded from jsDelivr -->
+    <ul class="socials">
+      <li><a href="https://bsky.app/profile/ewylass.bsky.social" data-label="Bluesky" aria-label="Bluesky">
+        <span class="icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@16/icons/bluesky.svg')"></span></a></li>
+      <li><a href="https://x.com/ewylass" data-label="X" aria-label="X (Twitter)">
+        <span class="icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@16/icons/x.svg')"></span></a></li>
+      <li><a href="https://substack.com/@ewylass" data-label="Substack" aria-label="Substack">
+        <span class="icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@16/icons/substack.svg')"></span></a></li>
+      <li><a href="https://mathoverflow.net/users/593881/ewy-tsun" data-label="MathOverflow" aria-label="MathOverflow">
+        <span class="icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@16/icons/stackexchange.svg')"></span></a></li>
+      <li><a href="https://www.goodreads.com/user/show/202784333-ewy" data-label="Goodreads" aria-label="Goodreads">
+        <span class="icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@16/icons/goodreads.svg')"></span></a></li>
+      <li><a href="https://myanimelist.net/profile/ewylass" data-label="MyAnimeList" aria-label="MyAnimeList">
+        <span class="icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@16/icons/myanimelist.svg')"></span></a></li>
+      <li><a href="https://github.com/ewylass" data-label="GitHub" aria-label="GitHub">
+        <span class="icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@16/icons/github.svg')"></span></a></li>
+    </ul>
+  </footer>
 
 </main>
 </body>

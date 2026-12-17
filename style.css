@@ -6,7 +6,19 @@
   --bg: #fff;
   --link: #0000ee;
   --rule: #ddd;
-  color-scheme: light;   /* always light, whatever the visitor's system setting */
+  --highlight: #fff3c4;   /* footnote you've just jumped to */
+  color-scheme: light;    /* light unless the visitor picks dark (see theme.js) */
+}
+
+/* Dark mode: switched on by the sun/moon button, which sets data-theme="dark" */
+:root[data-theme="dark"] {
+  --text: #e8e8e8;
+  --muted: #a3a3a3;
+  --bg: #1b1b1b;
+  --link: #8ab4f8;
+  --rule: #3a3a3a;
+  --highlight: #4a4224;
+  color-scheme: dark;
 }
 
 html { font-size: 112.5%; }   /* 18px base */
@@ -156,7 +168,7 @@ footer {
 .footnotes li { margin-bottom: 0.8em; }
 .footnotes li:last-child { margin-bottom: 0; }
 .fn-back { text-decoration: none; margin-left: 0.2em; }
-.footnotes li:target, .fn-ref:target { background: #fff3c4; }
+.footnotes li:target, .fn-ref:target { background: var(--highlight); }
 .fn-ref, .footnotes li { scroll-margin-top: 1.5rem; }
 
 /* Keep wide display maths from breaking the layout on phones */
@@ -165,4 +177,203 @@ footer {
 @media (max-width: 480px) {
   h1 { font-size: 2.1rem; }
   main { padding-top: 2rem; }
+}
+
+/* ---------- Header and navigation (home, work and music pages) ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0.9rem 0 2.75rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+.site-nav a, .site-nav a:visited {
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { color: var(--text); }
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--link);
+}
+
+/* First heading on an inner page sits closer to the nav */
+.page > h2:first-child { margin-top: 0; }
+.page h2 + .page-intro { margin-top: 0; }
+
+/* ---------- Music page: albums with their covers ---------- */
+
+.albums { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; }
+.album {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+.album figure { margin: 0; }
+.album img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s;
+}
+.album a:hover img { transform: translateY(-2px); }
+.album .credit { margin-top: 0.35rem; font-size: 0.68rem; color: var(--muted); }
+.album h3 { margin: 0.1rem 0 0.35rem; }
+.album p { margin: 0; }
+
+@media (max-width: 480px) {
+  .album { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
+}
+
+/* ---------- Humour pages ---------- */
+
+.humour-list h3 { font-size: 1.1rem; }
+.humour-list .blurb { color: var(--muted); }
+
+.page .back + h2 { margin-top: 0; }
+
+.page-note { color: var(--muted); font-style: italic; }
+
+/* Hidden punchlines: "(...)" is clicked to show the rest of the joke */
+.joke p { margin-bottom: 0; }
+.punchline { margin: 0 0 1rem; }
+.punchline summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  color: var(--link);
+  user-select: none;
+}
+.punchline summary::-webkit-details-marker { display: none; }   /* Safari */
+.punchline summary:hover { text-decoration: underline; }
+.punchline[open] summary { display: none; }   /* the "(...)" gives way to the punchline */
+.punchline p { margin: 0; }
+
+/* One joke per item, separated by a thin rule */
+.jokes { list-style: none; padding: 0; margin: 0; }
+.jokes li { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.jokes li:first-child { padding-top: 0.25rem; }
+.jokes li:last-child { border-bottom: none; }
+
+/* ---------- Light/dark button ---------- */
+
+.theme-toggle {
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, transform 0.3s;
+}
+.theme-toggle svg { width: 1.15rem; height: 1.15rem; display: block; }
+.theme-toggle:hover { color: var(--text); border-color: var(--muted); transform: rotate(-15deg); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle.floating { position: absolute; top: 1.1rem; right: 1.1rem; }
+
+/* ---------- Home page ---------- */
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11.5rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+.home .lede { margin-top: 0; font-size: 1.08rem; }
+
+.portrait { margin: 0.3rem 0 0; }
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* Footer with the social links: a row of small round icon buttons, named on hover */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+.socials {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.socials a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;            /* a little smaller than the light/dark button (2.3rem) */
+  height: 1.85rem;
+  box-sizing: border-box;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.socials a:hover, .socials a:focus-visible {
+  color: var(--link);
+  border-color: var(--link);
+  transform: translateY(-2px);
+  outline: none;
+}
+/* The icons are Simple Icons' monochrome SVGs, used as masks so they take the text colour */
+.socials .icon {
+  width: 0.8rem;
+  height: 0.8rem;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
+}
+.socials a::after {             /* the little name tag, above the icon */
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 0.35rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 0.3rem;
+  background: var(--bg);     /* sits cleanly over the footer rule */
+  white-space: nowrap;
+  font-size: 0.72rem;
+  color: var(--muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.socials a:hover::after, .socials a:focus-visible::after { opacity: 1; }
+
+.email { margin: 1.1rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 600px) {
+  .home { grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 1.25rem; }
+}
+
+@media (max-width: 480px) {
+  .site-nav { gap: 0.4rem 1.05rem; }   /* keeps all five on one line on a phone */
 }
